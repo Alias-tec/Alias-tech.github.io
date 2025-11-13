@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALIAS Tech - Le coin des astuces informatiques</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALIAS Tech - Le coin des astuces informatiques</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container">
+            <div class="header-inner">
+                <div class="brand">
+                    <h1 class="logo">ALIAS Tech</h1>
+                    <p class="tagline">Le coin des astuces informatiques</p>
+                </div>
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="index.html" class="active">Accueil</a></li>
+                        <li><a href="astuces.html">Astuces</a></li>
+                        <li><a href="logiciels.html">Logiciels</a></li>
+                        <li><a href="securite.html">Sécurité</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Première Section - Hero -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <h1>Découvre des techniques, outils et bonnes pratiques pour maîtriser l'informatique.</h1>
+                    <p class="hero-description">Guides pratiques, astuces avancées, et ressources cybersécurité — simples, vérifiées et adaptées pour débutants et confirmés.</p>
+                    
+                    <div class="cta-buttons">
+                        <a href="astuces.html" class="btn btn-primary">Voir les astuces</a>
+                        <!-- Dans la section CTA ou sidebar -->
+<a href="hacking-simulator.html" class="btn btn-secondary">🖥️ Simulateur Hacking</a>
+                    </div>
+
+                    <div class="daily-tip">
+                        <div class="tip-header">
+                            <strong>💡 Astuce du jour</strong>
+                            <button id="random-tip-btn" class="btn-tip">🎲 Astuce aléatoire</button>
+                        </div>
+                        <p id="daily-tip-text">Clique sur "Astuce aléatoire" pour afficher une astuce.</p>
+                    </div>
+                </div>
+
+                <aside class="hero-sidebar">
+                    <div class="sidebar-card">
+                        <h3>Guide rapide — Recherche avancée</h3>
+                        <p>Apprends à exploiter Google comme un pro : opérateurs, filtres, et techniques pour trouver des informations précises.</p>
+                        <a href="https://support.google.com/websearch/answer/2466433?hl=fr" target="_blank" class="card-link">En savoir plus →</a>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h3>Ressources</h3>
+                        <ul class="resources-list">
+                            <li><a href="https://haveibeenpwned.com/" target="_blank">Vérifier un compte compromis</a></li>
+                            <li><a href="https://www.cnil.fr/" target="_blank">Conseils CNIL</a></li>
+                            <li><a href="https://www.owasp.org/" target="_blank">OWASP — Sécurité web</a></li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deuxième Section - Articles & Guides -->
+    <section class="articles-section">
+        <div class="container">
+            <div class="articles-grid">
+                <main class="articles-main">
+                    <div class="section-header">
+                        <h2>Articles & Guides</h2>
+                        <div class="search-box">
+                            <input type="search" placeholder="Rechercher un article ou une astuce..." id="search-input">
+                        </div>
+                    </div>
+
+                    <div class="articles-list" id="articles-list">
+                        <article class="article-card">
+                            <h3>Google Dorks : Requêtes avancées pour des recherches précises</h3>
+                            <p>Utilise des opérateurs comme site:, filetype:, intitle: pour cibler tes recherches et trouver des documents ou failles.</p>
+                            <a href="https://www.jedha.co/formation-cybersecurite/google-dorks-techniques-gratuites-pour-exploiter-google" target="_blank" class="article-link">Lire le guide →</a>
+                        </article>
+
+                        <article class="article-card">
+                            <h3>Double authentification : Guide d'activation rapide</h3>
+                            <p>Protégez vos comptes en ajoutant une couche d'authentification. Voici comment activer 2FA sur les principaux services.</p>
+                            <a href="https://authy.com/learn/what-is-2fa/" target="_blank" class="article-link">Voir comment →</a>
+                        </article>
+
+                        <article class="article-card">
+                            <h3>Utiliser le terminal : 10 commandes utiles</h3>
+                            <p>Gagne du temps avec ces commandes essentielles pour naviguer et gérer des fichiers rapidement.</p>
+                            <a href="https://www.servermania.com/kb/articles/linux-commands/" target="_blank" class="article-link">Apprendre →</a>
+                        </article>
+
+                        <article class="article-card">
+                            <h3>Nettoyer et accélérer Windows</h3>
+                            <p>Astuce pour désactiver les programmes au démarrage et libérer des ressources.</p>
+                            <a href="https://www.howtogeek.com/" target="_blank" class="article-link">Tutoriel →</a>
+                        </article>
+                    </div>
+
+                    <div class="see-all">
+                        <a href="astuces.html" class="btn btn-outline">Voir tous les articles</a>
+                    </div>
+                </main>
+
+                <aside class="articles-sidebar">
+                    <div class="sidebar-widget">
+                        <h3>Top ressources</h3>
+                        <ol class="top-resources">
+                            <li><a href="https://www.pcastuces.com/" target="_blank">PC Astuces</a></li>
+                            <li><a href="https://frdeveloper.mozilla.org/" target="_blank">MDN Web Docs</a></li>
+                            <li><a href="https://www.kaspersky.fr/" target="_blank">Kaspersky — Conseils</a></li>
+                        </ol>
+                    </div>
+
+                    <div class="sidebar-widget">
+                        <h3>Découvrir</h3>
+                        <a href="snake.html" class="btn btn-game">🎮 Jouer au Snake</a>
+                    </div>
+
+                    <div class="sidebar-widget">
+                        <h3>Contact rapide</h3>
+                        <p>Une question ? <a href="contact.html" class="contact-link">Envoie un message</a></p>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- Troisième Section - Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h2>ALIAS Tech</h2>
+                    <p>Le coin des astuces informatiques. Guides pratiques, astuces avancées, et ressources cybersécurité.</p>
+                </div>
+
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Liens rapides</h4>
+                        <ul>
+                            <li><a href="astuces.html">Astuces</a></li>
+                            <li><a href="logiciels.html">Logiciels</a></li>
+                            <li><a href="securite.html">Sécurité</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="link-group">
+                        <h4>Ressources</h4>
+                        <ul>
+                            <li><a href="https://haveibeenpwned.com/" target="_blank">Have I Been Pwned</a></li>
+                            <li><a href="https://www.cnil.fr/" target="_blank">CNIL</a></li>
+                            <li><a href="https://www.owasp.org/" target="_blank">OWASP</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p><strong>Preview Only. Please wake servers to enable backend functionality.</strong></p>
+                <button id="wake-servers" class="btn-server">Wake up servers</button>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

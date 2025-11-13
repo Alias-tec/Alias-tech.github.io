@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulateur Hacking - ALIAS Tech</title>
+    <link rel="stylesheet" href="hacking-simulator.css">
+</head>
+<body>
+    <div class="hacking-container">
+        <!-- EN-TÊTE -->
+        <header class="hacking-header">
+            <div class="terminal-bar">
+                <div class="terminal-controls">
+                    <span class="control close"></span>
+                    <span class="control minimize"></span>
+                    <span class="control maximize"></span>
+                </div>
+                <span class="terminal-title">root@alias-tech:~# hacking_simulator</span>
+            </div>
+        </header>
+
+        <!-- TERMINAL PRINCIPAL -->
+        <main class="terminal">
+            <div class="terminal-output" id="output">
+                <div class="command-line">
+                    <span class="prompt">root@alias-tech:~#</span>
+                    <span class="command">starting_hacking_simulator.sh</span>
+                </div>
+                <div class="output-line">Initialisation du système...</div>
+                <div class="output-line">Chargement des modules de sécurité...</div>
+                <div class="output-line success">✅ Système prêt</div>
+                <div class="output-line"><br></div>
+                <div class="output-line">Bienvenue dans le simulateur de hacking éthique</div>
+                <div class="output-line">Choisissez une mission :</div>
+                <div class="output-line">1. Scan de réseau</div>
+                <div class="output-line">2. Test de mot de passe</div>
+                <div class="output-line">3. Analyse de vulnérabilité</div>
+                <div class="output-line">4. Social Engineering</div>
+                <div class="output-line"><br></div>
+            </div>
+
+            <!-- INPUT COMMANDE -->
+            <div class="terminal-input">
+                <span class="prompt">root@alias-tech:~#</span>
+                <input type="text" id="commandInput" autofocus placeholder="Tapez votre commande...">
+            </div>
+        </main>
+
+        <!-- STATISTIQUES -->
+        <aside class="stats-panel">
+            <div class="stat-card">
+                <h3>NIVEAU</h3>
+                <div class="stat-value" id="level">1</div>
+            </div>
+            <div class="stat-card">
+                <h3>SCORE</h3>
+                <div class="stat-value" id="score">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>TEMPS</h3>
+                <div class="stat-value" id="time">00:00</div>
+            </div>
+            <div class="stat-card">
+                <h3>MISSIONS</h3>
+                <div class="stat-value" id="missions">0/4</div>
+            </div>
+        </aside>
+
+        <!-- BOUTONS D'ACTION -->
+        <div class="action-buttons">
+            <button class="btn-hack" onclick="startMission(1)">🔍 Scan Réseau</button>
+            <button class="btn-hack" onclick="startMission(2)">🔑 Test MDP</button>
+            <button class="btn-hack" onclick="startMission(3)">🛡️ Analyse Vuln</button>
+            <button class="btn-hack" onclick="startMission(4)">👤 Social Eng</button>
+            <button class="btn-reset" onclick="resetGame()">🔄 Redémarrer</button>
+        </div>
+    </div>
+
+    <script src="hacking-simulator.js"></script>
+</body>
+</html>

@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALIAS Tech - Logiciels</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* STYLES SPÉCIFIQUES POUR LA PAGE LOGICIELS */
+    .logiciels-hero {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(15, 23, 42, 0.9) 100%);
+      padding: 80px 0 60px;
+      text-align: center;
+      border-bottom: 1px solid #334155;
+    }
+
+    .logiciels-hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #10b981, #059669);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .logiciels-hero p {
+      font-size: 1.2rem;
+      color: #94a3b8;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .logiciels-filters {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 2rem 0 3rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.75rem 1.5rem;
+      border: 2px solid #334155;
+      background: transparent;
+      color: #94a3b8;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: #10b981;
+      border-color: #10b981;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .logiciels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 2rem;
+      padding: 2rem 0;
+    }
+
+    .logiciel-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 2rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logiciel-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #10b981, #059669);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .logiciel-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .logiciel-card:hover {
+      transform: translateY(-8px);
+      border-color: #10b981;
+      box-shadow: 0 20px 40px rgba(16, 185, 129, 0.1);
+    }
+
+    .logiciel-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .logiciel-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .logiciel-badge {
+      background: #10b981;
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .logiciel-badge.gratuit { background: #10b981; }
+    .logiciel-badge.payant { background: #ef4444; }
+    .logiciel-badge.freemium { background: #f59e0b; }
+
+    .logiciel-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      color: #f1f5f9;
+    }
+
+    .logiciel-card p {
+      color: #94a3b8;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .logiciel-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .feature-tag {
+      background: rgba(16, 185, 129, 0.1);
+      color: #10b981;
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .logiciel-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid #334155;
+    }
+
+    .logiciel-platform {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .platform-icon {
+      width: 24px;
+      height: 24px;
+      background: #334155;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+
+    .logiciel-rating {
+      color: #fbbf24;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #10b981;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .download-btn:hover {
+      background: #059669;
+      transform: translateY(-2px);
+    }
+
+    .search-box-logiciels {
+      max-width: 500px;
+      margin: 0 auto 3rem;
+      position: relative;
+    }
+
+    .search-box-logiciels input {
+      width: 100%;
+      padding: 1rem 1rem 1rem 3rem;
+      border: 2px solid #334155;
+      background: #1e293b;
+      border-radius: 25px;
+      color: #f1f5f9;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .search-box-logiciels input:focus {
+      border-color: #10b981;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+    }
+
+    .search-box-logiciels::before {
+      content: '🔍';
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+    }
+
+    .logiciel-stats {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .logiciels-hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .logiciels-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .logiciels-filters {
+        gap: 0.5rem;
+      }
+      
+      .filter-btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+      }
+      
+      .logiciel-header {
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-container">
+      <div class="brand">
+        <h1 class="logo">ALIAS <span>Tech</span></h1>
+        <p class="tagline">Le coin des astuces informatiques</p>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Accueil</a>
+        <a href="astuces.html">Astuces</a>
+        <a href="logiciels.html" class="active">Logiciels</a>
+        <a href="securite.html">Sécurité</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION LOGICIELS -->
+  <section class="logiciels-hero">
+    <div class="container">
+      <h1>Logiciels Recommandés</h1>
+      <p>Découvrez les meilleurs outils pour optimiser, sécuriser et améliorer votre expérience informatique</p>
+      
+      <div class="search-box-logiciels">
+        <input type="text" placeholder="Rechercher un logiciel..." id="searchLogiciels">
+      </div>
+
+      <div class="logiciels-filters">
+        <button class="filter-btn active" data-filter="all">Tous</button>
+        <button class="filter-btn" data-filter="securite">Sécurité</button>
+        <button class="filter-btn" data-filter="optimisation">Optimisation</button>
+        <button class="filter-btn" data-filter="productivite">Productivité</button>
+        <button class="filter-btn" data-filter="gratuit">Gratuits</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRID DES LOGICIELS -->
+  <section class="logiciels-section">
+    <div class="container">
+      <div class="logiciels-grid" id="logicielsGrid">
+        
+        <!-- Antivirus -->
+        <div class="logiciel-card" data-category="securite gratuit">
+          <div class="logiciel-header">
+            <div class="logiciel-icon">🛡️</div>
+            <span class="logiciel-badge gratuit">Gratuit</span>
+          </div>
+          <h3>Bitdefender Antivirus</h3>
+          <div class="logiciel-features">
+            <span class="feature-tag">Protection temps réel</span>
+            <span class="feature-tag">Analyse rapide</span>
+            <span class="feature-tag">VPN inclus</span>
+          </div>
+          <p>Solution antivirus complète avec protection en temps réel, pare-feu intelligent et module anti-ransomware.</p>
+          <a href="#" class="download-btn">📥 Télécharger</a>
+          <div class="logiciel-meta">
+            <div class="logiciel-platform">
+              <span class="platform-icon">🪟</span>
+              <span class="platform-icon">🍎</span>
+            </div>
+            <div class="logiciel-rating">
+              ⭐⭐⭐⭐⭐ <span style="color: #94a3b8; margin-left: 0.5rem;">4.8/5</span>
+            </div>
+          </div>
+          <div class="logiciel-stats">
+            <div class="stat">📊 250M+ utilisateurs</div>
+            <div class="stat">🔄 Mise à jour quotidienne</div>
+          </div>
+        </div>
+
+        <!-- VPN -->
+        <div class="logiciel-card" data-category="securite freemium">
+          <div class="logiciel-header">
+            <div class="logiciel-icon">🌐</div>
+            <span class="logiciel-badge freemium">Freemium</span>
+          </div>
+          <h3>ProtonVPN</h3>
+          <div class="logiciel-features">
+            <span class="feature-tag">Chiffrement fort</span>
+            <span class="feature-tag">No logs</span>
+            <span class="feature-tag">Serveurs mondiaux</span>
+          </div>
+          <p>VPN sécurisé développé par le CERN, respectueux de la vie privée avec une version gratuite illimitée.</p>
+          <a href="#" class="download-btn">📥 Télécharger</a>
+          <div class="logiciel-meta">
+            <div class="logiciel-platform">
+              <span class="platform-icon">🪟</span>
+              <span class="platform-icon">🍎</span>
+              <span class="platform-icon">🐧</span>
+            </div>
+            <div class="logiciel-rating">
+              ⭐⭐⭐⭐ <span style="color: #94a3b8; margin-left: 0.5rem;">4.5/5</span>
+            </div>
+          </div>
+          <div class="logiciel-stats">
+            <div class="stat">📊 50M+ utilisateurs</div>
+            <div class="stat">🌍 100+ pays</div>
+          </div>
+        </div>
+
+        <!-- Nettoyage -->
+        <div class="logiciel-card" data-category="optimisation gratuit">
+          <div class="logiciel-header">
+            <div class="logiciel-icon">🧹</div>
+            <span class="logiciel-badge gratuit">Gratuit</span>
+          </div>
+          <h3>CCleaner</h3>
+          <div class="logiciel-features">
+            <span class="feature-tag">Nettoyage disque</span>
+            <span class="feature-tag">Registry</span>
+            <span class="feature-tag">Désinstallation</span>
+          </div>
+          <p>Outil de nettoyage complet pour supprimer les fichiers temporaires, corriger le registre et optimiser Windows.</p>
+          <a href="#" class="download-btn">📥 Télécharger</a>
+          <div class="logiciel-meta">
+            <div class="logiciel-platform">
+              <span class="platform-icon">🪟</span>
+            </div>
+            <div class="logiciel-rating">
+              ⭐⭐⭐⭐ <span style="color: #94a3b8; margin-left: 0.5rem;">4.3/5</span>
+            </div>
+          </div>
+          <div class="logiciel-stats">
+            <div class="stat">📊 2B+ téléchargements</div>
+            <div class="stat">⚡ Gain de performance</div>
+          </div>
+        </div>
+
+        <!-- Password Manager -->
+        <div class="logiciel-card" data-category="securite productivite freemium">
+          <div class="logiciel-header">
+            <div class="logiciel-icon">🔑</div>
+            <span class="logiciel-badge freemium">Freemium</span>
+          </div>
+          <h3>Bitwarden</h3>
+          <div class="logiciel-features">
+            <span class="feature-tag">Open Source</span>
+            <span class="feature-tag">Chiffrement E2E</span>
+            <span class="feature-tag">Multiplateforme</span>
+          </div>
+          <p>Gestionnaire de mots de passe open source avec synchronisation cloud et remplissage automatique sécurisé.</p>
+          <a href="#" class="download-btn">📥 Télécharger</a>
+          <div class="logiciel-meta">
+            <div class="logiciel-platform">
+              <span class="platform-icon">🪟</span>
+              <span class="platform-icon">🍎</span>
+              <span class="platform-icon">🐧</span>
+            </div>
+            <div class="logiciel-rating">
+              ⭐⭐⭐⭐⭐ <span style="color: #94a3b8; margin-left: 0.5rem;">4.7/5</span>
+            </div>
+          </div>
+          <div class="logiciel-stats">
+            <div class="stat">📊 10M+ utilisateurs</div>
+            <div class="stat">🔓 Open Source</div>
+          </div>
+        </div>
+
+        <!-- Éditeur de texte -->
+        <div class="logiciel-card" data-category="productivite gratuit">
+          <div class="logiciel-header">
+            <div class="logiciel-icon">📝</div>
+            <span class="logiciel-badge gratuit">Gratuit</span>
+          </div>
+          <h3>Visual Studio Code</h3>
+          <div class="logiciel-features">
+            <span class="feature-tag">Éditeur de code</span>
+            <span class="feature-tag">Extensions</span>
+            <span class="feature-tag">Git intégré</span>
+          </div>
+          <p>Éditeur de code léger et puissant avec support du débogage, contrôle Git intégré et riche écosystème d'extensions.</p>
+          <a href="#" class="download-btn">📥 Télécharger</a>
+          <div class="logiciel-meta">
+            <div class="logiciel-platform">
+              <span class="platform-icon">🪟</span>
+              <span class="platform-icon">🍎</span>
+              <span class="platform-icon">🐧</span>
+            </div>
+            <div class="logiciel-rating">
+              ⭐⭐⭐⭐⭐ <span style="color: #94a3b8; margin-left: 0.5rem;">4.9/5</span>
+            </div>
+          </div>
+          <div class="logiciel-stats">
+            <div class="stat">📊 15M+ utilisateurs</div>
+            <div class="stat">🔄 Mises à jour régulières</div>
+          </div>
+        </div>
+
+        <!-- Sauvegarde -->
+        <div class="logiciel-card" data-category="securite productivite freemium">
+          <div class="logiciel-header">
+            <div class="logiciel-icon">💾</div>
+            <span class="logiciel-badge freemium">Freemium</span>
+          </div>
+          <h3>SyncBackPro</h3>
+          <div class="logiciel-features">
+            <span class="feature-tag">Sauvegarde</span>
+            <span class="feature-tag">Synchronisation</span>
+            <span class="feature-tag">Cloud</span>
+          </div>
+          <p>Solution de sauvegarde et synchronisation avancée avec support FTP, cloud et chiffrement des données.</p>
+          <a href="#" class="download-btn">📥 Télécharger</a>
+          <div class="logiciel-meta">
+            <div class="logiciel-platform">
+              <span class="platform-icon">🪟</span>
+            </div>
+            <div class="logiciel-rating">
+              ⭐⭐⭐⭐ <span style="color: #94a3b8; margin-left: 0.5rem;">4.4/5</span>
+            </div>
+          </div>
+          <div class="logiciel-stats">
+            <div class="stat">📊 5M+ utilisateurs</div>
+            <div class="stat">🔒 Chiffrement AES-256</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h3>ALIAS Tech</h3>
+          <p>Le coin des astuces informatiques</p>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Accueil</a>
+          <a href="astuces.html">Astuces</a>
+          <a href="logiciels.html">Logiciels</a>
+          <a href="securite.html">Sécurité</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <p class="footer-copyright">© 2025 ALIAS Tech — Le coin des astuces informatiques.</p>
+    </div>
+  </footer>
+
+  <script>
+    // FILTRES ET RECHERCHE POUR LES LOGICIELS
+    document.addEventListener('DOMContentLoaded', function() {
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const logicielCards = document.querySelectorAll('.logiciel-card');
+      const searchInput = document.getElementById('searchLogiciels');
+
+      // Filtrage par catégorie
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const filter = this.getAttribute('data-filter');
+          
+          // Active le bouton
+          filterBtns.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+
+          // Filtre les cartes
+          logicielCards.forEach(card => {
+            const categories = card.getAttribute('data-category').split(' ');
+            if (filter === 'all' || categories.includes(filter)) {
+              card.style.display = 'block';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      // Recherche en temps réel
+      searchInput.addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+        
+        logicielCards.forEach(card => {
+          const text = card.textContent.toLowerCase();
+          if (text.includes(searchTerm)) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+
+      // Animation au scroll
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, observerOptions);
+
+      // Observer les cartes de logiciels
+      logicielCards.forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+        card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(card);
+      });
+    });
+  </script>
+</body>
+</html>

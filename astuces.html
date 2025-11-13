@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALIAS Tech - Astuces</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* STYLES SPÉCIFIQUES POUR LA PAGE ASTUCES */
+    .astuces-hero {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(15, 23, 42, 0.9) 100%);
+      padding: 80px 0 60px;
+      text-align: center;
+      border-bottom: 1px solid #334155;
+    }
+
+    .astuces-hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #06b6d4, #0891b2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .astuces-hero p {
+      font-size: 1.2rem;
+      color: #94a3b8;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .astuces-filters {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 2rem 0 3rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.75rem 1.5rem;
+      border: 2px solid #334155;
+      background: transparent;
+      color: #94a3b8;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: #06b6d4;
+      border-color: #06b6d4;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .astuces-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      padding: 2rem 0;
+    }
+
+    .astuce-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 2rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .astuce-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #06b6d4, #0891b2);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .astuce-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .astuce-card:hover {
+      transform: translateY(-8px);
+      border-color: #06b6d4;
+      box-shadow: 0 20px 40px rgba(6, 182, 212, 0.1);
+    }
+
+    .astuce-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .astuce-card.windows .astuce-icon { color: #0078d4; }
+    .astuce-card.linux .astuce-icon { color: #f1502f; }
+    .astuce-card.recherche .astuce-icon { color: #06b6d4; }
+    .astuce-card.securite .astuce-icon { color: #10b981; }
+
+    .astuce-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      color: #f1f5f9;
+    }
+
+    .astuce-card p {
+      color: #94a3b8;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .astuce-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid #334155;
+    }
+
+    .astuce-difficulte {
+      display: flex;
+      gap: 0.25rem;
+    }
+
+    .difficulte-point {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #334155;
+    }
+
+    .difficulte-point.active {
+      background: #06b6d4;
+    }
+
+    .astuce-temps {
+      color: #94a3b8;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .astuce-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .feature-tag {
+      background: rgba(6, 182, 212, 0.1);
+      color: #06b6d4;
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      border: 1px solid rgba(6, 182, 212, 0.2);
+    }
+
+    .astuce-popular {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: #06b6d4;
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .search-box-astuces {
+      max-width: 500px;
+      margin: 0 auto 3rem;
+      position: relative;
+    }
+
+    .search-box-astuces input {
+      width: 100%;
+      padding: 1rem 1rem 1rem 3rem;
+      border: 2px solid #334155;
+      background: #1e293b;
+      border-radius: 25px;
+      color: #f1f5f9;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .search-box-astuces input:focus {
+      border-color: #06b6d4;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+    }
+
+    .search-box-astuces::before {
+      content: '🔍';
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+    }
+
+    @media (max-width: 768px) {
+      .astuces-hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .astuces-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .astuces-filters {
+        gap: 0.5rem;
+      }
+      
+      .filter-btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER AMÉLIORÉ -->
+  <header class="header">
+    <div class="container header-container">
+      <div class="brand">
+        <h1 class="logo">ALIAS <span>Tech</span></h1>
+        <p class="tagline">Le coin des astuces informatiques</p>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Accueil</a>
+        <a href="astuces.html" class="active">Astuces</a>
+        <a href="logiciels.html">Logiciels</a>
+        <a href="securite.html">Sécurité</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION ASTUCES -->
+  <section class="astuces-hero">
+    <div class="container">
+      <h1>Astuces Informatiques</h1>
+      <p>Découvrez des techniques pratiques pour optimiser, sécuriser et maîtriser vos systèmes</p>
+      
+      <div class="search-box-astuces">
+        <input type="text" placeholder="Rechercher une astuce..." id="searchAstuces">
+      </div>
+
+      <div class="astuces-filters">
+        <button class="filter-btn active" data-filter="all">Toutes</button>
+        <button class="filter-btn" data-filter="windows">Windows</button>
+        <button class="filter-btn" data-filter="linux">Linux</button>
+        <button class="filter-btn" data-filter="recherche">Recherche</button>
+        <button class="filter-btn" data-filter="securite">Sécurité</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRID DES ASTUCES -->
+  <section class="astuces-section">
+    <div class="container">
+      <div class="astuces-grid" id="astucesGrid">
+        
+        <!-- Astuce Windows -->
+        <div class="astuce-card windows" data-category="windows">
+          <div class="astuce-icon">🪟</div>
+          <h3>Optimisation Windows</h3>
+          <div class="astuce-features">
+            <span class="feature-tag">Performance</span>
+            <span class="feature-tag">Démarrage</span>
+            <span class="feature-tag">Nettoyage</span>
+          </div>
+          <p>Désactivez les programmes inutiles au démarrage, nettoyez le cache et optimisez les performances de votre système Windows.</p>
+          <a href="#" class="link">Voir le guide complet →</a>
+          <div class="astuce-meta">
+            <div class="astuce-difficulte">
+              <div class="difficulte-point active"></div>
+              <div class="difficulte-point"></div>
+              <div class="difficulte-point"></div>
+            </div>
+            <div class="astuce-temps">⏱️ 10 min</div>
+          </div>
+        </div>
+
+        <!-- Astuce Linux -->
+        <div class="astuce-card linux" data-category="linux">
+          <div class="astuce-icon">🐧</div>
+          <h3>Commandes Terminal Essentielles</h3>
+          <div class="astuce-features">
+            <span class="feature-tag">Terminal</span>
+            <span class="feature-tag">Productivité</span>
+          </div>
+          <p>Maîtrisez les commandes Linux indispensables pour naviguer, gérer les fichiers et automatiser vos tâches quotidiennes.</p>
+          <a href="#" class="link">Découvrir les commandes →</a>
+          <div class="astuce-meta">
+            <div class="astuce-difficulte">
+              <div class="difficulte-point active"></div>
+              <div class="difficulte-point active"></div>
+              <div class="difficulte-point"></div>
+            </div>
+            <div class="astuce-temps">⏱️ 15 min</div>
+          </div>
+        </div>
+
+        <!-- Astuce Recherche -->
+        <div class="astuce-card recherche" data-category="recherche">
+          <span class="astuce-popular">Populaire</span>
+          <div class="astuce-icon">🔍</div>
+          <h3>Google Dorks Avancés</h3>
+          <div class="astuce-features">
+            <span class="feature-tag">Recherche</span>
+            <span class="feature-tag">OSINT</span>
+            <span class="feature-tag">Productivité</span>
+          </div>
+          <p>Utilisez les opérateurs de recherche avancés (site:, filetype:, intitle:) pour trouver des informations précises et documents spécifiques.</p>
+          <a href="#" class="link">Apprendre les opérateurs →</a>
+          <div class="astuce-meta">
+            <div class="astuce-difficulte">
+              <div class="difficulte-point active"></div>
+              <div class="difficulte-point active"></div>
+              <div class="difficulte-point active"></div>
+            </div>
+            <div class="astuce-temps">⏱️ 20 min</div>
+          </div>
+        </div>
+
+        <!-- Astuce Sécurité -->
+        <div class="astuce-card securite" data-category="securite">
+          <div class="astuce-icon">🛡️</div>
+          <h3>Double Authentification</h3>
+          <div class="astuce-features">
+            <span class="feature-tag">Sécurité</span>
+            <span class="feature-tag">Comptes</span>
+            <span class="feature-tag">Protection</span>
+          </div>
+          <p>Activez la 2FA sur tous vos comptes importants et choisissez les meilleures méthodes d'authentification pour une sécurité optimale.</p>
+          <a href="#" class="link">Configurer la 2FA →</a>
+          <div class="astuce-meta">
+            <div class="astuce-difficulte">
+              <div class="difficulte-point active"></div>
+              <div class="difficulte-point"></div>
+              <div class="difficulte-point"></div>
+            </div>
+            <div class="astuce-temps">⏱️ 8 min</div>
+          </div>
+        </div>
+
+        <!-- Astuce supplémentaire Windows -->
+        <div class="astuce-card windows" data-category="windows">
+          <div class="astuce-icon">⚡</div>
+          <h3>Accélération Windows</h3>
+          <div class="astuce-features">
+            <span class="feature-tag">Performance</span>
+            <span class="feature-tag">Optimisation</span>
+          </div>
+          <p>Techniques avancées pour améliorer les performances de Windows : gestion des services, optimisation mémoire et paramètres cachés.</p>
+          <a href="#" class="link">Optimiser mon système →</a>
+          <div class="astuce-meta">
+            <div class="astuce-difficulte">
+              <div class="difficulte-point active"></div>
+              <div class="difficulte-point active"></div>
+              <div class="difficulte-point"></div>
+            </div>
+            <div class="astuce-temps">⏱️ 12 min</div>
+          </div>
+        </div>
+
+        <!-- Astuce supplémentaire Sécurité -->
+        <div class="astuce-card securite" data-category="securite">
+          <span class="astuce-popular">Nouveau</span>
+          <div class="astuce-icon">🔒</div>
+          <h3>Mots de Passe Sécurisés</h3>
+          <div class="astuce-features">
+            <span class="feature-tag">Sécurité</span>
+            <span class="feature-tag">Mots de passe</span>
+            <span class="feature-tag">Gestion</span>
+          </div>
+          <p>Créez et gérez des mots de passe forts et uniques avec les meilleures pratiques de sécurité et outils recommandés.</p>
+          <a href="#" class="link">Créer des mots de passe forts →</a>
+          <div class="astuce-meta">
+            <div class="astuce-difficulte">
+              <div class="difficulte-point active"></div>
+              <div class="difficulte-point"></div>
+              <div class="difficulte-point"></div>
+            </div>
+            <div class="astuce-temps">⏱️ 10 min</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER AMÉLIORÉ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h3>ALIAS Tech</h3>
+          <p>Le coin des astuces informatiques</p>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Accueil</a>
+          <a href="astuces.html">Astuces</a>
+          <a href="logiciels.html">Logiciels</a>
+          <a href="securite.html">Sécurité</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <p class="footer-copyright">© 2025 ALIAS Tech — Le coin des astuces informatiques.</p>
+    </div>
+  </footer>
+
+  <script>
+    // FILTRES ET RECHERCHE POUR LES ASTUCES
+    document.addEventListener('DOMContentLoaded', function() {
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const astuceCards = document.querySelectorAll('.astuce-card');
+      const searchInput = document.getElementById('searchAstuces');
+
+      // Filtrage par catégorie
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const filter = this.getAttribute('data-filter');
+          
+          // Active le bouton
+          filterBtns.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+
+          // Filtre les cartes
+          astuceCards.forEach(card => {
+            if (filter === 'all' || card.getAttribute('data-category') === filter) {
+              card.style.display = 'block';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      // Recherche en temps réel
+      searchInput.addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+        
+        astuceCards.forEach(card => {
+          const text = card.textContent.toLowerCase();
+          if (text.includes(searchTerm)) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+
+      // Animation au scroll
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, observerOptions);
+
+      // Observer les cartes d'astuces
+      astuceCards.forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+        card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(card);
+      });
+    });
+  </script>
+</body>
+</html>

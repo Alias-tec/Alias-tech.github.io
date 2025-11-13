@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALIAS Tech - Sécurité</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* STYLES SPÉCIFIQUES POUR LA PAGE SÉCURITÉ */
+    .securite-hero {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(15, 23, 42, 0.9) 100%);
+      padding: 80px 0 60px;
+      text-align: center;
+      border-bottom: 1px solid #334155;
+    }
+
+    .securite-hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .securite-hero p {
+      font-size: 1.2rem;
+      color: #94a3b8;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .securite-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+
+    .stat-card {
+      background: #1e293b;
+      padding: 2rem;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid #334155;
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #ef4444;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    .guides-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      padding: 2rem 0;
+    }
+
+    .guide-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 2rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .guide-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #ef4444, #dc2626);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .guide-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .guide-card:hover {
+      transform: translateY(-8px);
+      border-color: #ef4444;
+      box-shadow: 0 20px 40px rgba(239, 68, 68, 0.1);
+    }
+
+    .guide-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .guide-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      color: #f1f5f9;
+    }
+
+    .guide-card p {
+      color: #94a3b8;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .guide-level {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .level-debutant { background: #10b981; color: white; }
+    .level-intermediaire { background: #f59e0b; color: white; }
+    .level-avance { background: #ef4444; color: white; }
+
+    .guide-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .feature-tag {
+      background: rgba(239, 68, 68, 0.1);
+      color: #ef4444;
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+
+    .urgence-section {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      padding: 3rem;
+      border-radius: 16px;
+      margin: 3rem 0;
+      text-align: center;
+      color: white;
+    }
+
+    .urgence-section h2 {
+      margin-bottom: 1rem;
+      font-size: 2rem;
+    }
+
+    .urgence-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .urgence-btn {
+      background: white;
+      color: #ef4444;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .urgence-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (max-width: 768px) {
+      .securite-hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .guides-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .securite-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .urgence-buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-container">
+      <div class="brand">
+        <h1 class="logo">ALIAS <span>Tech</span></h1>
+        <p class="tagline">Le coin des astuces informatiques</p>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Accueil</a>
+        <a href="astuces.html">Astuces</a>
+        <a href="logiciels.html">Logiciels</a>
+        <a href="securite.html" class="active">Sécurité</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION SÉCURITÉ -->
+  <section class="securite-hero">
+    <div class="container">
+      <h1>Sécurité Informatique</h1>
+      <p>Protégez vos données, sécurisez vos comptes et maîtrisez les bonnes pratiques de cybersécurité</p>
+    </div>
+  </section>
+
+  <!-- STATISTIQUES -->
+  <section class="securite-section">
+    <div class="container">
+      <div class="securite-stats">
+        <div class="stat-card">
+          <div class="stat-number">85%</div>
+          <div class="stat-label">des cyberattaques évitables</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">2min</div>
+          <div class="stat-label">pour activer la 2FA</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">95%</div>
+          <div class="stat-label">de réussite avec un mot de passe fort</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">30s</div>
+          <div class="stat-label">pour vérifier un email suspect</div>
+        </div>
+      </div>
+
+      <!-- GUIDES DE SÉCURITÉ -->
+      <h2 style="text-align: center; margin-bottom: 2rem; color: #f1f5f9;">Guides de Sécurité</h2>
+      <div class="guides-grid">
+        
+        <!-- Guide Mots de Passe -->
+        <div class="guide-card">
+          <div class="guide-icon">🔐</div>
+          <span class="guide-level level-debutant">Débutant</span>
+          <h3>Mots de Passe Sécurisés</h3>
+          <div class="guide-features">
+            <span class="feature-tag">Gestion</span>
+            <span class="feature-tag">Générateur</span>
+            <span class="feature-tag">Stockage</span>
+          </div>
+          <p>Apprenez à créer et gérer des mots de passe forts et uniques pour tous vos comptes. Découvrez les meilleurs gestionnaires de mots de passe.</p>
+          <a href="#" class="link">Lire le guide →</a>
+        </div>
+
+        <!-- Guide 2FA -->
+        <div class="guide-card">
+          <div class="guide-icon">📱</div>
+          <span class="guide-level level-debutant">Débutant</span>
+          <h3>Double Authentification</h3>
+          <div class="guide-features">
+            <span class="feature-tag">2FA</span>
+            <span class="feature-tag">Authentification</span>
+            <span class="feature-tag">SMS</span>
+          </div>
+          <p>Activez la double authentification sur vos comptes importants. Guide complet pour Gmail, Facebook, Apple et autres services.</p>
+          <a href="#" class="link">Configurer la 2FA →</a>
+        </div>
+
+        <!-- Guide Phishing -->
+        <div class="guide-card">
+          <div class="guide-icon">🎣</div>
+          <span class="guide-level level-intermediaire">Intermédiaire</span>
+          <h3>Détection du Phishing</h3>
+          <div class="guide-features">
+            <span class="feature-tag">Email</span>
+            <span class="feature-tag">Détection</span>
+            <span class="feature-tag">Prévention</span>
+          </div>
+          <p>Apprenez à reconnaître et éviter les emails de phishing. Techniques d'analyse des URLs et des expéditeurs suspects.</p>
+          <a href="#" class="link">Apprendre à détecter →</a>
+        </div>
+
+        <!-- Guide Réseau -->
+        <div class="guide-card">
+          <div class="guide-icon">🌐</div>
+          <span class="guide-level level-intermediaire">Intermédiaire</span>
+          <h3>Sécurisation Réseau</h3>
+          <div class="guide-features">
+            <span class="feature-tag">WiFi</span>
+            <span class="feature-tag">Routeur</span>
+            <span class="feature-tag">VPN</span>
+          </div>
+          <p>Configurez votre réseau domestique en toute sécurité. Paramètres routeur, WiFi sécurisé et utilisation du VPN.</p>
+          <a href="#" class="link">Sécuriser mon réseau →</a>
+        </div>
+
+        <!-- Guide Chiffrement -->
+        <div class="guide-card">
+          <div class="guide-icon">🔒</div>
+          <span class="guide-level level-avance">Avancé</span>
+          <h3>Chiffrement des Données</h3>
+          <div class="guide-features">
+            <span class="feature-tag">AES-256</span>
+            <span class="feature-tag">PGP</span>
+            <span class="feature-tag">VeraCrypt</span>
+          </div>
+          <p>Maîtrisez le chiffrement de vos fichiers et communications. Guide pratique pour protéger vos données sensibles.</p>
+          <a href="#" class="link">Découvrir le chiffrement →</a>
+        </div>
+
+        <!-- Guide Audit -->
+        <div class="guide-card">
+          <div class="guide-icon">🔍</div>
+          <span class="guide-level level-avance">Avancé</span>
+          <h3>Audit de Sécurité</h3>
+          <div class="guide-features">
+            <span class="feature-tag">Audit</span>
+            <span class="feature-tag">Tests</span>
+            <span class="feature-tag">Rapport</span>
+          </div>
+          <p>Réalisez un audit complet de votre sécurité informatique. Checklist et outils pour évaluer vos vulnérabilités.</p>
+          <a href="#" class="link">Commencer l'audit →</a>
+        </div>
+
+      </div>
+
+      <!-- SECTION URGENCE -->
+      <div class="urgence-section">
+        <h2>🚨 Urgence Cybersécurité</h2>
+        <p>Si vous pensez être victime d'une cyberattaque ou d'un piratage, agissez rapidement</p>
+        <div class="urgence-buttons">
+          <a href="#" class="urgence-btn">🔓 Compte piraté</a>
+          <a href="#" class="urgence-btn">💾 Ransomware</a>
+          <a href="#" class="urgence-btn">📧 Phishing</a>
+          <a href="#" class="urgence-btn">🆘 Aide immédiate</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h3>ALIAS Tech</h3>
+          <p>Le coin des astuces informatiques</p>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Accueil</a>
+          <a href="astuces.html">Astuces</a>
+          <a href="logiciels.html">Logiciels</a>
+          <a href="securite.html">Sécurité</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <p class="footer-copyright">© 2025 ALIAS Tech — Le coin des astuces informatiques.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Animation au scroll pour la page sécurité
+    document.addEventListener('DOMContentLoaded', function() {
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, observerOptions);
+
+      // Observer les cartes de guides
+      const guideCards = document.querySelectorAll('.guide-card, .stat-card');
+      guideCards.forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+        card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(card);
+      });
+    });
+  </script>
+</body>
+</html>

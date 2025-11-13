@@ -1,0 +1,252 @@
+/* hacking-simulator.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0a0a0a;
+    color: #00ff00;
+    font-family: 'Courier New', monospace;
+    overflow: hidden;
+}
+
+.hacking-container {
+    display: grid;
+    grid-template-areas: 
+        "header header"
+        "terminal stats"
+        "buttons buttons";
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: 2fr 1fr;
+    height: 100vh;
+    gap: 10px;
+    padding: 10px;
+}
+
+/* HEADER */
+.hacking-header {
+    grid-area: header;
+}
+
+.terminal-bar {
+    background: #1a1a1a;
+    padding: 8px 15px;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #333;
+}
+
+.terminal-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.control {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.control.close { background: #ff5f57; }
+.control.minimize { background: #ffbd2e; }
+.control.maximize { background: #28ca42; }
+
+.terminal-title {
+    color: #00ff00;
+    font-size: 0.9em;
+}
+
+/* TERMINAL */
+.terminal {
+    grid-area: terminal;
+    background: #000;
+    border: 1px solid #333;
+    border-radius: 0 0 8px 8px;
+    padding: 20px;
+    overflow-y: auto;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+}
+
+.terminal-output {
+    margin-bottom: 20px;
+}
+
+.command-line {
+    color: #00ff00;
+    margin-bottom: 5px;
+}
+
+.prompt {
+    color: #00ff00;
+    font-weight: bold;
+}
+
+.command {
+    color: #ffffff;
+}
+
+.output-line {
+    color: #cccccc;
+    margin-bottom: 3px;
+    line-height: 1.4;
+}
+
+.output-line.success {
+    color: #00ff00;
+}
+
+.output-line.error {
+    color: #ff4444;
+}
+
+.output-line.warning {
+    color: #ffaa00;
+}
+
+.output-line.info {
+    color: #4488ff;
+}
+
+.terminal-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#commandInput {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    outline: none;
+    flex: 1;
+}
+
+/* STATISTIQUES */
+.stats-panel {
+    grid-area: stats;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.stat-card {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+}
+
+.stat-card h3 {
+    color: #888;
+    font-size: 0.8em;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.stat-value {
+    color: #00ff00;
+    font-size: 2em;
+    font-weight: bold;
+}
+
+/* BOUTONS */
+.action-buttons {
+    grid-area: buttons;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-hack {
+    background: linear-gradient(45deg, #00ff00, #008800);
+    border: none;
+    color: black;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-hack:hover {
+    background: linear-gradient(45deg, #00ff00, #00cc00);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 255, 0, 0.3);
+}
+
+.btn-reset {
+    background: linear-gradient(45deg, #ff4444, #880000);
+    border: none;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ANIMATIONS */
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.blink {
+    animation: blink 1s infinite;
+}
+
+@keyframes typewriter {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+.typewriter {
+    overflow: hidden;
+    white-space: nowrap;
+    animation: typewriter 2s steps(40, end);
+}
+
+/* PROGRESS BAR */
+.progress-bar {
+    width: 100%;
+    height: 20px;
+    background: #333;
+    border-radius: 10px;
+    margin: 10px 0;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00ff00, #008800);
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .hacking-container {
+        grid-template-areas: 
+            "header"
+            "stats"
+            "terminal"
+            "buttons";
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto 1fr auto;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+}
